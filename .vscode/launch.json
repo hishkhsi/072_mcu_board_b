@@ -1,0 +1,56 @@
+{
+    // STM32F103C8T6（B 板）调试配置
+    //   ELF    -> build/final1.elf（与 Makefile 里的 TARGET 一致）
+    //   device -> STM32F103C8
+    //   F5 会先跑 tasks.json 的 "build task" 编译，再进调试；停在 main
+    "version": "0.2.0",
+
+    "configurations": [
+        {
+            "name": "DAPLink",
+            "cwd": "${workspaceFolder}",
+
+            "executable": "${workspaceFolder}/build/final1.elf",
+
+            "request": "launch",
+            "type": "cortex-debug",
+
+            "device": "STM32F103C8",
+
+            "svdFile": "${workspaceFolder}/STM32F103.svd",
+
+            "servertype": "openocd",
+
+            // openocd 不在 PATH 上，显式指路径
+            "openocdPath": "D:/openOCD/xpack-openocd-0.12.0-7/bin/openocd.exe",
+
+            // arm-none-eabi-gdb 所在目录（Cortex-Debug 用它连 openocd）
+            "armToolchainPath": "D:/14.3_rel1/bin",
+
+            // 工程根的 openocd_dap.cfg：cmsis-dap + target/stm32f1x.cfg
+            "configFiles": [
+                "openocd_dap.cfg"
+            ],
+
+            "overrideLaunchCommands": [
+                "monitor reset halt",
+                "load"
+            ],
+
+            "runToEntryPoint": "main",
+
+            "liveWatch": {
+                "enabled": false
+            },
+
+            "debuggerArgs": [
+                "-iex",
+                "set debug-file-directory ${workspaceFolder}/.gdb-debug",
+                "-iex",
+                "set remotetimeout 20"
+            ],
+
+            "preLaunchTask": "build task"
+        }
+    ]
+}

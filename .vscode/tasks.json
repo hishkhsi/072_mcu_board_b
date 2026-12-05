@@ -1,0 +1,58 @@
+{
+    // VS Code 构建任务：F5 前会先跑 "build task"。
+    // ARM GCC 不在系统 PATH，所以在 env 里显式加 D:\14.3_rel1\bin。
+    "version": "2.0.0",
+
+    "tasks": [
+        {
+            "label": "build task",
+            "type": "shell",
+            "command": "mingw32-make",
+            "args": [
+                "-j8"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PATH": "D:\\14.3_rel1\\bin;${env:PATH}"
+                }
+            },
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "clean task",
+            "type": "shell",
+            "command": "mingw32-make",
+            "args": [
+                "clean"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PATH": "D:\\14.3_rel1\\bin;${env:PATH}"
+                }
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "rebuild task",
+            "type": "shell",
+            "command": "mingw32-make",
+            "args": [
+                "clean",
+                "-j8"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PATH": "D:\\14.3_rel1\\bin;${env:PATH}"
+                }
+            },
+            "problemMatcher": []
+        }
+    ]
+}
