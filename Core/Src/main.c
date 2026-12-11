@@ -107,8 +107,8 @@ int main(void)
   SrvInit();
   UiInit();
 
-  uint32_t t1 = 0;
-  uint32_t t10 = 0;
+  uint32_t t1 = 0;        // 1ms 节拍时间戳
+  uint32_t t10 = 0;       // 10ms 节拍时间戳
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -118,18 +118,18 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    uint32_t now = HAL_GetTick();
+    uint32_t now = HAL_GetTick();   // 当前毫秒
 
-    LinkService();
+    LinkService();                  // 收字节并应答，必须在最前
 
-    if (now != t1)
+    if (now != t1)                  // 1ms：状态映射 + 输出
     {
       t1 = now;
       BAppTick10ms();
       LedApply();
       SrvApply();
     }
-    if (now - t10 >= 10)
+    if (now - t10 >= 10)            // 10ms：只刷屏
     {
       t10 = now;
       UiTick10ms();
