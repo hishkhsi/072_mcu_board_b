@@ -1,5 +1,3 @@
-// ui：六行 OLED，判脏才刷（整屏 1024 字节约 23ms，无条件刷会拖坏链路节拍）
-// 文字由 Link_Format 生成，保证与 A 板一模一样
 #include "ui.h"
 #include "oled.h"
 #include "font.h"
@@ -8,9 +6,9 @@
 #include "board_link.h"
 #include <string.h>
 
-#define LINE_H 10               // 6 行 × 10px = 60px
+#define LINE_H 10
 
-static LinkState cur;           // 屏上当前内容
+static LinkState cur;
 static uint8_t   cur_ok;
 static uint8_t   dirty;
 
@@ -25,7 +23,7 @@ static void UiDraw()
     {
         OLED_PrintASCIIString(0, (uint8_t)(LINE_H * i), lines[i], &afont8x6, OLED_COLOR_NORMAL);
     }
-    OLED_ShowFrame();                               // 一次整屏下发
+    OLED_ShowFrame();
 }
 
 void UiInit()
@@ -35,7 +33,7 @@ void UiInit()
     dirty = 0;
     OLED_Init();
     OLED_DisPlay_On();
-    UiDraw();                                       // 上电先画一次
+    UiDraw();
 }
 
 void UiTick10ms()
@@ -47,7 +45,7 @@ void UiTick10ms()
     BusRead(BUS_PEER, &st, sizeof(st));
     BusRead(BUS_LINK, &ok, 1);
 
-    if (memcmp(&cur, &st, sizeof(st)) != 0 || cur_ok != ok)   // 内容真变了才刷
+    if (memcmp(&cur, &st, sizeof(st)) != 0 || cur_ok != ok)
     {
         cur = st;
         cur_ok = ok;

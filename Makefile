@@ -65,7 +65,6 @@ Core/Src/syscalls.c \
 Core/Src/oled.c \
 Core/Src/font.c
 
-# application/ 下的模块由通配符收录，以后新增 .c 不用改这里
 C_SOURCES += $(wildcard application/*/*.c)
 
 # ASM sources

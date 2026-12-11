@@ -101,7 +101,7 @@ int main(void)
   MX_TIM3_Init();
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
-  BusInit();              // 先建链表，其他模块都靠它
+  BusInit();
   LinkInit();
   LedInit();
   SrvInit();
@@ -120,16 +120,16 @@ int main(void)
     /* USER CODE BEGIN 3 */
     uint32_t now = HAL_GetTick();
 
-    LinkService();                      // 最优先：收字节并应答，A 要求 5ms 内
+    LinkService();
 
-    if (now != t1)                      // 1ms：状态映射 + 输出
+    if (now != t1)
     {
       t1 = now;
       BAppTick10ms();
       LedApply();
       SrvApply();
     }
-    if (now - t10 >= 10)                // 10ms：只刷屏
+    if (now - t10 >= 10)
     {
       t10 = now;
       UiTick10ms();
