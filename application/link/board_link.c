@@ -121,11 +121,13 @@ void Link_Format(const LinkState *s, bool online, char lines[LINK_LINES][LINK_TE
     memset(lines, 0, LINK_LINES * LINK_TEXT);
     strcpy(lines[0], "Gear: 0");
     lines[0][6] += s->gear;
+
     strcpy(lines[1], "Angle: ");
     uint8_t p = 7;
     if (s->angle >= 100) lines[1][p++] = (char)('0' + s->angle / 100u);
     if (s->angle >= 10) lines[1][p++] = (char)('0' + (s->angle / 10u) % 10u);
     lines[1][p] = (char)('0' + s->angle % 10u);
+    
     strcpy(lines[2], s->joystick ? "Ctrl: joystick" : "Ctrl: K1");
     strcpy(lines[3], s->servo ? "Act: Servo" : "Act: LED");
     strcpy(lines[4], "Cycles: 0");
